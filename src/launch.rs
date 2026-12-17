@@ -219,7 +219,9 @@ fn extraire_zip(archive: &Path, dest: &Path) -> Result<(), String> {
 /// tout Linux et tout macOS, et c'est la seule plateforme où cette extension
 /// télécharge une archive de ce format.
 async fn extraire_tar_gz(archive: &Path, dest: &Path) -> Result<(), String> {
-    let statut = Command::new("tar")
+    let mut tar = Command::new("tar");
+    hide_console(&mut tar);
+    let statut = tar
         .args(["xzf"])
         .arg(archive)
         .args(["-C"])
@@ -259,6 +261,18 @@ fn aplatir(dest: &Path) -> Result<(), String> {
     visiter(dest, dest)
 }
 
+/// CREATE_NO_WINDOW : le processus reçoit une console à lui, cachée.
+///
+/// Surtout pas DETACHED_PROCESS (0x8, ajouté jusqu'ici) : Windows ignore alors
+/// CREATE_NO_WINDOW, et le processus n'a aucune console. PowerShell s'en crée
+/// une, visible, quand il n'en a pas. Et chaque programme console que lance un
+/// processus sans console (l'agent lance `nvidia-smi`, PowerShell,
+/// `llama-server`) ouvre la sienne. D'où une fenêtre noire qui clignotait au
+/// démarrage du morph. Avec une console cachée, les enfants en héritent au lieu
+/// d'en ouvrir une.
+#[cfg(windows)]
+pub const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
 /// Pas de fenêtre de console qui clignote sous Windows.
 pub fn hide_console(cmd: &mut Command) {
     #[cfg(windows)]
@@ -266,7 +280,7 @@ pub fn hide_console(cmd: &mut Command) {
         // `tokio::process::Command` porte sa propre `creation_flags` sous
         // Windows : le trait de la bibliothèque standard n'a pas à être
         // importé.
-        cmd.creation_flags(0x0800_0008);
+        cmd.creation_flags(CREATE_NO_WINDOW);
     }
     #[cfg(not(windows))]
     {

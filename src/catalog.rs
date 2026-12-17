@@ -128,7 +128,7 @@ pub struct LibraryModel {
 pub fn scan_library(models_dir: &Path) -> Vec<LibraryModel> {
     let mut out = Vec::new();
     visit(models_dir, models_dir, 0, &mut out);
-    out.sort_by(|a, b| a.file.to_lowercase().cmp(&b.file.to_lowercase()));
+    out.sort_by_key(|a| a.file.to_lowercase());
     out
 }
 

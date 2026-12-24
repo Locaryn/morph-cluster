@@ -25,6 +25,9 @@ et la répartition au démarrage du moteur.
 C'est le parcours prévu. **Tout se fait depuis Réglages → Compte → Partage de
 ressources** ; aucun code n'est à recopier.
 
+Dans les versions de Locaryn postérieures à la 0.4.74, la rubrique « Compte »
+s'appelle « Vous », et « Serveur & fonctions » s'appelle « Serveur ».
+
 1. **Sur la machine serveur** : Réglages → Serveur & fonctions → Serveur actif,
    comptes créés. Le panneau « Partage de ressources » de cette machine liste
    sa bibliothèque de modèles, avec un interrupteur par modèle.
@@ -201,10 +204,10 @@ comportement.
 
 | Protocole | État |
 |---|---|
-| **llama.cpp RPC** (`ggml-rpc-server`) | ✅ implémenté — c'est ce que cette extension utilise |
-| Exo (exo-explore) | 📋 à l'étude, aucun code |
-| vLLM multi-nœud (Ray + NCCL) | 📋 à l'étude, aucun code |
-| Petals / hivemind (DHT) | 📋 à l'étude, aucun code |
+| **llama.cpp RPC** (`ggml-rpc-server`) | Implémenté : c'est ce que cette extension utilise |
+| Exo (exo-explore) | À l'étude, aucun code |
+| vLLM multi-nœud (Ray + NCCL) | À l'étude, aucun code |
+| Petals / hivemind (DHT) | À l'étude, aucun code |
 
 ---
 
